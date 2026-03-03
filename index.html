@@ -1,148 +1,77 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-<title>GlassNova</title>
-
-<style>
-body{
-margin:0;
-font-family: Arial, Helvetica, sans-serif;
-background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
-color:white;
-}
-
-.nav{
-display:flex;
-justify-content:space-between;
-padding:20px;
-background:rgba(0,0,0,0.4);
-}
-
-.nav a{
-color:white;
-text-decoration:none;
-margin-left:20px;
-}
-
-.hero{
-height:90vh;
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-text-align:center;
-}
-
-.hero h1{
-font-size:60px;
-margin:0;
-}
-
-.hero p{
-font-size:20px;
-width:60%;
-}
-
-.btn{
-padding:12px 25px;
-background:#00c6ff;
-border:none;
-color:white;
-cursor:pointer;
-margin-top:20px;
-}
-
-.section{
-padding:60px;
-text-align:center;
-}
-
-.card{
-background:white;
-color:black;
-padding:20px;
-margin:20px;
-border-radius:10px;
-display:inline-block;
-width:250px;
-box-shadow:0 10px 20px rgba(0,0,0,0.3);
-}
-
-.footer{
-background:black;
-padding:20px;
-text-align:center;
-}
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlassNova | Fabricación de Botellas de Vidrio</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div class="nav">
-<div><strong>GlassNova</strong></div>
-<div>
-<a href="#">Inicio</a>
-<a href="#">Productos</a>
-<a href="#">Contacto</a>
-</div>
-</div>
+    <header class="navbar">
+        <div class="logo">GlassNova</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#products">Productos</a></li>
+                <li><a href="#technology">Tecnología</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
 
-<div class="hero">
-<h1>Innovación en Vidrio</h1>
-<p>Somos líderes en la fabricación de botellas de vidrio de alta calidad para la industria alimenticia, farmacéutica y cosmética.</p>
-<button class="btn" onclick="verMas()">Ver Más</button>
-</div>
+    <main>
 
-<div class="section">
-<h2>Nuestros Productos</h2>
+        <section class="hero">
+            <h1>Innovación en Fabricación de Vidrio</h1>
+            <p>
+                Líderes en la producción de botellas de vidrio para la industria
+                alimenticia, farmacéutica y cosmética.
+            </p>
+            <button id="aboutButton" class="primary-button">Conócenos</button>
+        </section>
 
-<div class="card">
-<h3>Botella Clásica</h3>
-<p>Ideal para bebidas tradicionales.</p>
-<button onclick="comprar1()">Solicitar</button>
-</div>
+        <section id="products" class="section">
+            <h2>Nuestros Productos</h2>
 
-<div class="card">
-<h3>Botella Premium</h3>
-<p>Diseño exclusivo para marcas de lujo.</p>
-<button onclick="comprar2()">Solicitar</button>
-</div>
+            <div class="card-container">
 
-<div class="card">
-<h3>Botella Farmacéutica</h3>
-<p>Alta resistencia y precisión.</p>
-<button onclick="comprar3()">Solicitar</button>
-</div>
+                <article class="product-card" data-product="Botella Clásica">
+                    <h3>Botella Clásica</h3>
+                    <p>Ideal para bebidas tradicionales.</p>
+                    <button class="secondary-button request-button">Solicitar</button>
+                </article>
 
-</div>
+                <article class="product-card" data-product="Botella Premium">
+                    <h3>Botella Premium</h3>
+                    <p>Diseño exclusivo para marcas de lujo.</p>
+                    <button class="secondary-button request-button">Solicitar</button>
+                </article>
 
-<div class="section">
-<h2>Nuestra Tecnología</h2>
-<p>Utilizamos hornos de última generación y procesos automatizados para garantizar la máxima calidad en cada botella.</p>
-</div>
+                <article class="product-card" data-product="Botella Farmacéutica">
+                    <h3>Botella Farmacéutica</h3>
+                    <p>Alta resistencia y precisión.</p>
+                    <button class="secondary-button request-button">Solicitar</button>
+                </article>
 
-<div class="footer">
-<p>© 2026 GlassNova - Todos los derechos reservados</p>
-<p id="mensaje"></p>
-</div>
+            </div>
+        </section>
 
-<script>
-function verMas(){
-alert("GlassNova es una empresa con más de 20 años en la industria del vidrio.");
-}
+        <section id="technology" class="section dark-section">
+            <h2>Nuestra Tecnología</h2>
+            <p>
+                Utilizamos hornos de última generación y procesos automatizados
+                para garantizar la máxima calidad en cada botella producida.
+            </p>
+        </section>
 
-function comprar1(){
-document.getElementById("mensaje").innerHTML="Solicitud enviada para Botella Clásica";
-}
+    </main>
 
-function comprar2(){
-document.getElementById("mensaje").innerHTML="Solicitud enviada para Botella Premium";
-}
+    <footer id="contact" class="footer">
+        <p>© 2026 GlassNova - Todos los derechos reservados</p>
+        <p id="message"></p>
+    </footer>
 
-function comprar3(){
-document.getElementById("mensaje").innerHTML="Solicitud enviada para Botella Farmacéutica";
-}
-</script>
-
+    <script src="app.js"></script>
 </body>
 </html>
